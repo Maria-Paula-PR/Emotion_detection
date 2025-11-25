@@ -213,10 +213,9 @@ def main():
         print("\nOptions:")
         print("1. Use webcam")
         print("2. Process an image file")
-        print("3. List available images")
-        print("4. Exit")
+        print("3. Exit")
         
-        choice = input("\nEnter your choice (1-4): ").strip()
+        choice = input("\nEnter your choice (1-3): ").strip()
         
         if choice == '1':
             use_webcam()
@@ -224,15 +223,13 @@ def main():
             image_path = input("\nEnter the path to the image: ").strip()
             if os.path.exists(image_path):
                 process_image(image_path)
-            else:
-                print("Error: File not found. Please check the path and try again.")
-        elif choice == '3':
+            
             list_available_images()
-        elif choice == '4':
+        elif choice == '3':
             print("Exiting...")
             break
         else:
-            print("Invalid choice. Please enter a number between 1 and 4.")
+            print("Invalid choice. Please enter a number between 1 and 3.")
 
 if __name__ == "__main__":
     main()

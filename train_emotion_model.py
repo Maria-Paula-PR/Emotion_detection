@@ -54,33 +54,56 @@ def load_dataset():
     
     return X, y, len(emotions)
 
+
 def create_model(input_shape, num_classes):
     model = Sequential([
-        # First Convolutional Block
-        Conv2D(32, kernel_size=(3, 3), activation='relu', input_shape=input_shape),
-        Conv2D(64, (3, 3), activation='relu'),
+        # -----------------------------
+        # Bloque 1 (más grande)
+        # -----------------------------
+        Conv2D(64, (3, 3), activation='relu', padding='same', input_shape=input_shape),
+        # 64 filtros para captar muchas características al inicio
         MaxPooling2D(pool_size=(2, 2)),
-        Dropout(0.25),
-        
-        # Second Convolutional Block
-        Conv2D(128, (3, 3), activation='relu'),
+        # Se reduce el tamaño espacial a la mitad
+
+        # -----------------------------
+        # Bloque 2 (más pequeño)
+        # -----------------------------
+        Conv2D(48, (3, 3), activation='relu', padding='same'),
+        # 48 filtros → empezamos a reducir capacidad
         MaxPooling2D(pool_size=(2, 2)),
-        Conv2D(128, (3, 3), activation='relu'),
+
+        # -----------------------------
+        # Bloque 3 (más pequeño aún)
+        # -----------------------------
+        Conv2D(32, (3, 3), activation='relu', padding='same'),
+        # 32 filtros → embudo más delgado
         MaxPooling2D(pool_size=(2, 2)),
-        Dropout(0.25),
-        
-        # Dense Layers
+
+        Dropout(0.25),  # Evita sobreajuste
+
+        # -----------------------------
+        # Capa densa final
+        # -----------------------------
         Flatten(),
-        Dense(1024, activation='relu'),
-        Dropout(0.5),
+        Dense(128, activation='relu'),
+        Dropout(0.5),  # Evita sobreajuste en la parte más pesada
+
+        # -----------------------------
+        # Capa de salida
+        # -----------------------------
         Dense(num_classes, activation='softmax')
     ])
-    
-    model.compile(loss='categorical_crossentropy',
-                 optimizer=Adam(learning_rate=0.0001),
-                 metrics=['accuracy'])
-    
+
+    # Compilación del modelo
+    model.compile(
+        loss='categorical_crossentropy',
+        optimizer=Adam(learning_rate=0.0003),
+        # lr más alto → aprende más rápido con arquitectura más simple
+        metrics=['accuracy']
+    )
+
     return model
+
 
 def train():
     print("Loading dataset...")
